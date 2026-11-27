@@ -1,56 +1,351 @@
-body{
-  background-image:url("../images/loginbg.png");
-  background-size:cover;                  /* image covers entire area */
-  background-position: center;             /* keeps image centered */
-  background-repeat: no-repeat;            /* prevents tiling */
-  height: 100vh;                           /* full viewport height */
-  margin: 0; 
+/* ==========================================================================
+   TaskStack - Modern Auth Design System (Login & SignUp)
+   No-Blue Modern Aesthetic with High-Res Auth Background & Glassmorphism
+   ========================================================================== */
 
-  display: flex;                   /* center the login box */
-  justify-content: center;
-  align-items: center;
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-dark: #090d16;
+  --card-bg: rgba(15, 23, 42, 0.78);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --input-bg: rgba(26, 34, 52, 0.65);
+  --input-border: rgba(255, 255, 255, 0.14);
+
+  --accent-emerald: #10b981;
+  --accent-emerald-hover: #059669;
+  --accent-glow: rgba(16, 185, 129, 0.25);
+
+  --text-primary: #ffffff;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
-input {
-  padding: 5px;
-  border-radius: 7px;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-.login-container {
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-dark) url("../images/auth-bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  border: 2px solid white;
-  padding: 20px;
-  background: rgba(0,0,0,0.5);     /* semi-transparent background */
-  color: white;
-  border-radius: 8px;
+  padding: 24px 16px;
+  position: relative;
+  overflow-x: hidden;
+  color: var(--text-primary);
 }
-h1{
-  margin-bottom: 0px;
+
+/* Subtle dark overlay for contrast */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, rgba(9, 13, 22, 0.5) 0%, rgba(9, 13, 22, 0.85) 100%);
+  pointer-events: none;
+  z-index: 1;
 }
-.login-intro{
-  margin-top: 5px;
+
+/* Top Back link */
+.auth-top-nav {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  z-index: 10;
 }
-.password,.email,.confirm-password{
+
+.back-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--card-border);
+  transition: all 0.2s ease;
+}
+
+.back-home-link:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateX(-2px);
+}
+
+/* Main Container Card */
+.login-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 440px;
+  background: var(--card-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  animation: fadeInAuth 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInAuth {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header & Logo */
+.auth-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-logo-link {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.auth-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.auth-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.login-intro {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Form Styles */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+  letter-spacing: 0.01em;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #ffffff;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input-wrapper input::placeholder {
+  color: var(--text-subtle);
+}
+
+.input-wrapper input:focus {
+  border-color: var(--accent-emerald);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  background: rgba(30, 41, 64, 0.85);
+}
+
+/* Password Toggle Icon */
+.toggle-pwd-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text-subtle);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.toggle-pwd-btn:hover {
+  color: #ffffff;
+}
+
+/* Forgot Password / Remember Row */
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+  accent-color: var(--accent-emerald);
+  cursor: pointer;
+  width: 15px;
+  height: 15px;
+}
+
+.forgot-link {
+  color: var(--accent-emerald);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.forgot-link:hover {
+  color: #34d399;
+  text-decoration: underline;
+}
+
+/* Submit Button */
+.login-btn {
   margin-top: 10px;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--accent-emerald);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
-.login-btn{
-  margin:20px 30% 5px 40%;
-  padding: 10px 30px;
-  border-radius: 50px;
-  transition: 0.5ms;
-  font-weight: bold;
+.login-btn:hover {
+  background: var(--accent-emerald-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+}
+
+.login-btn:active {
+  transform: translateY(0);
+}
+
+/* Extra links / Footer in Card */
+.extra-links {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.extra-links a {
+  color: var(--accent-emerald);
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 4px;
+  transition: color 0.2s;
+}
+
+.extra-links a:hover {
+  color: #34d399;
+  text-decoration: underline;
+}
+
+/* Alert Notification box */
+.auth-alert {
+  display: none;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.auth-alert.error {
+  display: block;
+  background: rgba(244, 63, 94, 0.15);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  color: #fda4af;
+}
+
+.auth-alert.success {
+  display: block;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #a7f3d0;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 30px 20px;
+  }
   
-  background-color: rgb(113, 123, 188);  
-  color: white;
-
-}
-
-.login-btn:hover{
-  background-color: antiquewhite;
-  color:black;
-}
-
-a{
-  color:azure
+  .auth-top-nav {
+    top: 16px;
+    left: 16px;
+  }
 }

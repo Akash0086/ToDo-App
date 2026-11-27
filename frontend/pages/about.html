@@ -1,32 +1,223 @@
-<html>
-  <body>
-    <header>About Our ToDo App</header>
-    <section>
-      <h3>Mission Statement</h3>
-      <p>
-        Helping people stay productive by simplifying task management.
-        We believe that great productivity starts with simple, reliable tools
-        This To-Do App is built to remove the clutter from your day and help you focus on what truly matters.
-      </p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - TaskStack</title>
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="stylesheet" href="../style/styles.css">
+  <link rel="stylesheet" href="../style/footer.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container-head">
+      <div class="brand-wrapper">
+        <a href="../index.html">
+          <img src="../images/logo-white.png?v=5" alt="TaskStack Logo" class="brand-logo">
+        </a>
+      </div>
 
-      <h3>My story</h3>
-      <p>This To-Do App was born out of my own need for a clean,
-         no-nonsense task manager — and as a hands-on project during my learning journey
-         in full-stack development.Starting with the basics of backend and frontend technologies,
-         I built this app from the ground up to practice real-world skills: creating secure APIs,
-         designing responsive interfaces, and managing user data safely.
-         The result is a minimal yet powerful tool that makes tracking daily tasks feel effortless.
+      <nav class="navbar">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html" id="navLoginLink">Login</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="signup.html" id="headerCtaBtn" class="btn btn-accent btn-sm">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <!-- Page Hero -->
+    <section class="hero-section" style="padding-bottom: 30px;">
+      <div class="container">
+        <span class="section-tag">About TaskStack</span>
+        <h1 class="hero-title" style="font-size: clamp(2.2rem, 4vw, 3.2rem);">
+          Built to remove clutter &amp; <br>
+          <span class="gradient-text">power focused execution.</span>
+        </h1>
+        <p class="hero-subtitle">
+          TaskStack was engineered from the ground up to eliminate the bloat of traditional productivity apps and give professionals, developers, and students a fast, dependable command center.
         </p>
-
-      <h3>Tech Stack</h3>
-      <p>This app is powered by modern, reliable technologies:</p>
-      <ul>
-        <li>Backend: Node.js with Express.js for fast and scalable server-side logic</li>
-        <li>Database: MySQL for flexible and efficient storage of tasks and user data</li>
-        <li>Frontend: HTML, CSS, and JavaScript — with responsive design using Flexbox and Grid</li>
-        <li>Authentication: JWT (JSON Web Tokens) for secure user login and session management</li>
-        <li>Deployment: Not implement yet</li>
-      </ul>
+      </div>
     </section>
-  </body>
+
+    <!-- Mission & Story -->
+    <section class="container">
+      <div class="showcase-row" style="margin-top: 30px;">
+        <div class="showcase-text">
+          <span class="section-tag">Our Mission</span>
+          <h2 class="section-title">Helping you focus on what truly matters</h2>
+          <p class="section-desc" style="margin-bottom: 16px;">
+            We believe that extraordinary productivity starts with simple, reliable tools. Modern task managers often drown users in endless configurations, nested submenus, and intrusive notifications.
+          </p>
+          <p class="section-desc">
+            TaskStack does the opposite: it gives you an instantaneous, distraction-free environment to stack your tasks, organize by project or domain, and check them off with confidence.
+          </p>
+        </div>
+        <div class="showcase-visual">
+          <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow-md);">
+            <h3 style="font-size: 1.35rem; margin-bottom: 14px; color: var(--text-main);">The TaskStack Story</h3>
+            <p style="color: var(--text-muted); font-size: 14px; line-height: 1.7; margin-bottom: 16px;">
+              TaskStack was born out of a real need for a clean, no-nonsense task manager during an intensive full-stack engineering journey.
+            </p>
+            <p style="color: var(--text-muted); font-size: 14px; line-height: 1.7;">
+              Starting with fundamental principles of scalable API design, resilient authentication models, and modern frontend responsiveness, we crafted TaskStack to be a real-world tool that makes daily execution effortless.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Values Grid -->
+    <section class="container" style="margin-top: 40px;">
+      <div class="section-head">
+        <span class="section-tag">Core Principles</span>
+        <h2 class="section-title">The pillars of TaskStack</h2>
+        <p class="section-desc">How we approach design, architecture, and user experience.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-box">⚡</div>
+          <h3>Zero-Latency Speed</h3>
+          <p>Every interaction is optimized for immediate responsiveness. Adding, toggling, or filtering tasks takes milliseconds.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">🎯</div>
+          <h3>Intuitive Clarity</h3>
+          <p>No useless complexities. A clean, visual board that reflects your exact priorities without steep learning curves.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">🔒</div>
+          <h3>Privacy &amp; Security</h3>
+          <p>Your tasks are strictly yours. Protected by industry-standard JWT authentication and strict access controls.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Showcase -->
+    <section class="container" style="margin-top: 40px;">
+      <div style="background: #090d16; border-radius: var(--radius-lg); padding: 48px 40px; color: #ffffff; border: 1px solid rgba(255,255,255,0.08);">
+        <div style="text-align: center; max-width: 650px; margin: 0 auto 40px;">
+          <span class="section-tag" style="color: #10b981;">Architecture</span>
+          <h2 style="color: #ffffff; font-size: 2rem; margin-top: 6px;">Powered by modern technology</h2>
+          <p style="color: #94a3b8; font-size: 15px; margin-top: 8px;">A robust end-to-end stack designed for speed, safety, and cloud scalability.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;">
+          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-md); padding: 24px;">
+            <div style="font-weight: 700; color: #10b981; font-size: 16px; margin-bottom: 8px;">🚀 Backend API</div>
+            <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6;">Node.js &amp; Express powering fast REST endpoints with Zod schema validation and robust error handling.</p>
+          </div>
+
+          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-md); padding: 24px;">
+            <div style="font-weight: 700; color: #10b981; font-size: 16px; margin-bottom: 8px;">🗄️ Relational Database</div>
+            <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6;">Structured persistence with relational data safety, foreign key integrity, and optimized indexing.</p>
+          </div>
+
+          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-md); padding: 24px;">
+            <div style="font-weight: 700; color: #10b981; font-size: 16px; margin-bottom: 8px;">🔐 JWT Authentication</div>
+            <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6;">Stateless token authorization paired with refresh token renewal and bcrypt-hashed password security.</p>
+          </div>
+
+          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-md); padding: 24px;">
+            <div style="font-weight: 700; color: #10b981; font-size: 16px; margin-bottom: 8px;">⚡ Modern Frontend</div>
+            <p style="color: #94a3b8; font-size: 13.5px; line-height: 1.6;">Lightweight HTML5, CSS3, and ES6+ modules with non-blue modern design tokens and full responsiveness.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="container" style="margin-top: 60px;">
+      <div class="cta-banner">
+        <h2>Experience the TaskStack difference</h2>
+        <p>Join thousands of users who keep their days structured and their goals within reach.</p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="signup.html" class="btn btn-accent btn-lg">Get Started Free</a>
+          <a href="contact.html" class="btn btn-outline btn-lg" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.2);">Contact Team</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <img src="../images/logo-white.png?v=5" alt="TaskStack" class="footer-logo">
+          <p class="footer-tagline">
+            TaskStack is the high-velocity task management platform built to help modern thinkers and teams achieve peak productivity.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About TaskStack</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="signup.html">Create Account</a></li>
+            <li><a href="profile.html">User Profile</a></li>
+            <li><a href="settings.html">Settings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column footer-newsletter">
+          <h4>Stay Updated</h4>
+          <p>Subscribe to productivity tips, workflow optimizations, and feature updates.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to TaskStack updates!');">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 TaskStack Inc. All rights reserved.</div>
+        <div class="footer-legal-links">
+          <a href="javascript:void(0)" onclick="alert('Privacy Policy: TaskStack keeps your personal data strictly private.')">Privacy Policy</a>
+          <a href="javascript:void(0)" onclick="alert('Terms of Service: By using TaskStack, you agree to fair and productive use.')">Terms of Service</a>
+          <a href="contact.html">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Update nav if user is logged in
+    const token = localStorage.getItem("accessToken");
+    const username = localStorage.getItem("username");
+    if (token) {
+      const navLogin = document.getElementById("navLoginLink");
+      const headerCta = document.getElementById("headerCtaBtn");
+      if (navLogin) {
+        navLogin.textContent = username ? `Hi, ${username}` : "Dashboard";
+        navLogin.href = "dashboard.html";
+      }
+      if (headerCta) {
+        headerCta.textContent = "Dashboard";
+        headerCta.href = "dashboard.html";
+      }
+    }
+  </script>
+</body>
 </html>

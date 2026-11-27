@@ -1,14 +1,18 @@
-# 📋 Full-Stack Todo & Task Management System
+# ⚡ TaskStack - High-Velocity Task & Workflow Management Platform
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-AWS%20CloudFront-blueviolet?style=for-the-badge&logo=amazon-aws)](https://dmyooievjdspk.cloudfront.net)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue.svg?logo=typescript)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-20.x-green.svg?logo=nodedotjs)](https://nodejs.org/)
 [![Express.js](https://img.shields.io/badge/Express-5.x-lightgrey.svg?logo=express)](https://expressjs.com/)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0-orange.svg?logo=mysql)](https://www.mysql.com/)
+[![AWS CloudFront & EC2](https://img.shields.io/badge/AWS-CloudFront%20%2B%20EC2-FF9900.svg?logo=amazonaws)](https://aws.amazon.com/)
 [![Swagger / OpenAPI](https://img.shields.io/badge/Swagger-OpenAPI%203.0-brightgreen.svg?logo=swagger)](http://localhost:3000/api-docs)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED.svg?logo=docker)](https://www.docker.com/)
-[![Zod](https://img.shields.io/badge/Validation-Zod-3068b7.svg?logo=zod)](https://zod.dev/)
 
-A production-ready Full-Stack Todo and Authentication system built with **Node.js, Express, TypeScript, and MySQL**. Features **JWT authentication with httpOnly cookie refresh rotation**, **Role-Based Access Control (RBAC)**, **Zod schema validation**, **centralized error handling**, **Winston structured logging**, **Docker containerization**, and interactive **Swagger (OpenAPI 3.0)** documentation.
+A production-ready Full-Stack Todo and Authentication system built with **Node.js, Express, TypeScript, and MySQL**, deployed on **AWS (CloudFront + EC2)**. Features **JWT authentication with httpOnly cookie refresh rotation**, **Role-Based Access Control (RBAC)**, **Zod schema validation**, **Winston structured logging**, **Docker containerization**, and interactive **Swagger (OpenAPI 3.0)** documentation.
+
+🔗 **Live Application URL**: [https://dmyooievjdspk.cloudfront.net](https://dmyooievjdspk.cloudfront.net)  
+📖 **Interactive Swagger UI**: `https://dmyooievjdspk.cloudfront.net/api-docs` (or `http://localhost:3000/api-docs` locally)
 
 ---
 
@@ -98,11 +102,31 @@ flowchart TD
 * **Validation**: [Zod](https://zod.dev/)
 * **Documentation**: [Swagger UI Express](https://www.npmjs.com/package/swagger-ui-express) & [swagger-jsdoc](https://www.npmjs.com/package/swagger-jsdoc) (OpenAPI 3.0)
 * **Logging**: [Winston](https://www.npmjs.com/package/winston)
-* **DevOps**: Docker, Docker Compose
+### Cloud & DevOps
+* **Cloud Provider**: [Amazon Web Services (AWS)](https://aws.amazon.com/)
+* **CDN & Edge**: [AWS CloudFront](https://aws.amazon.com/cloudfront/) (HTTPS termination, global caching, reverse proxy)
+* **Compute**: [AWS EC2](https://aws.amazon.com/ec2/) (Hosting Dockerized Node.js API server & MySQL)
+* **Containers**: Docker, Docker Compose
 
 ### Frontend
 * **UI**: HTML5, Modern CSS3, Vanilla JavaScript (ES6+ Modules)
 * **Features**: Live task dashboard, interactive modal dialogs, status badges, JWT token persistence.
+
+---
+
+## ☁️ Cloud Architecture (AWS)
+
+```mermaid
+flowchart LR
+    User["End User (Browser)"] -->|HTTPS Request| CF["AWS CloudFront CDN<br/>(dmyooievjdspk.cloudfront.net)"]
+    CF -->|Static Assets / Frontend| S3["CloudFront Edge / Storage"]
+    CF -->|API Proxy: /auth/* & /todo/*| EC2["AWS EC2 Instance<br/>(Dockerized Node.js API :3000)"]
+    EC2 --> DB[("MySQL 8 Database")]
+```
+
+* **HTTPS Termination**: CloudFront provides automatic SSL/TLS encryption.
+* **Unified Domain**: Avoids cross-origin issues by routing both frontend static files and backend API calls through CloudFront.
+* **Live Deployment**: [https://dmyooievjdspk.cloudfront.net](https://dmyooievjdspk.cloudfront.net)
 
 ---
 

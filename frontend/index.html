@@ -3,115 +3,310 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="/style/styles.css">
-  <link rel="stylesheet" href="/style/footer.css">
-  <title>Todo App - Stay Organized</title>
+  <title>TaskStack - Stay Organized, Ship Faster</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style/styles.css">
+  <link rel="stylesheet" href="style/footer.css">
 </head>
 <body>
+  <!-- Header -->
   <header class="site-header">
     <div class="container-head">
-      <h1>Todo App - CloudFront Live</h1>
+      <div class="brand-wrapper">
+        <a href="index.html">
+          <img src="images/logo-white.png?v=5" alt="TaskStack Logo" class="brand-logo">
+        </a>
+      </div>
+
       <nav class="navbar">
         <ul>
-          <li><a href="/index.html">Home</a></li>
-          <li><a href="/pages/about.html">About</a></li>
-          <li><a href="/pages/contact.html">Contact</a></li>
-          <li><a href="/pages/login.html">Login</a></li>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="pages/about.html">About</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+          <li class="auth-nav-item"><a href="pages/login.html" id="navLoginLink">Login</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <a href="pages/signup.html" id="headerCtaBtn" class="btn btn-accent btn-sm">Get Started</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="body-content">
-      <div class="container-body">
-        <h1>Stay Organized, Stay Productive</h1>
-        <p class="tagline">A simple To-Do App to manage your daily tasks with ease.</p>
-
-        <div class="cta-buttons">
-          <a href="#" id="getStartedBtn" class="btn btn-getstart">Get Started</a>
-          <a href="/pages/login.html" class="btn btn-login">Login</a>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-badge-wrap">
+          <span class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            TaskStack 2.0 is live &bull; Next-Gen Task Workflow
+          </span>
         </div>
 
-        <div class="intro">
-          <div class="intro-content">
-            <h2>Introduction</h2>
-            <p class="brief-intro">
-              Our To‑Do App helps you keep track of tasks, deadlines, and priorities.
-              Whether it's work, study, or personal goals, everything stays organized in one place.
-              You can easily create, edit, and manage tasks with just a few clicks,
-              while staying motivated by tracking your progress and marking items as complete.
-              The clean, responsive design ensures you can access your to‑do list anytime, anywhere, making productivity simple and effective.
-            </p>
-          </div>
-          
-          <div class="intro-image">
-            <img src="/images/checklist.jpg" alt="Todo App interface showing task list">
-            </div>
-         </div>
+        <h1 class="hero-title">
+          Stack your tasks.<br>
+          <span class="gradient-text">Ship your highest priorities.</span>
+        </h1>
 
-        <div class="features">
-          <div class="features-text">
-            <h2>Highlights &amp; Features</h2>
-            <ul>
-            <li><strong>Instant Task Management</strong> — Add, edit, and delete tasks instantly.</li>
-            <li><strong>Progress Tracking</strong> — Mark tasks as complete and visualize your progress.</li>
-            <li><strong>Smart Organization</strong> — Categorize tasks, set priorities, and add due dates.</li>
-            <li><strong>Fully Responsive</strong> — Works perfectly on desktop, tablet, and mobile.</li>
-            <li><strong>Secure &amp; Reliable</strong> — Built with Node.js and Express for data safety.</li>
+        <p class="hero-subtitle">
+          A sleek, distraction-free productivity platform engineered for speed, clarity, and precision. Manage projects, categorize workflows, and achieve total focus.
+        </p>
+
+        <div class="hero-cta">
+          <a href="pages/signup.html" id="getStartedBtn" class="btn btn-accent btn-lg">
+            <span>Start Free with TaskStack</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="pages/dashboard.html" class="btn btn-outline btn-lg">
+            <span>Open Dashboard</span>
+          </a>
+        </div>
+
+        <!-- Modern App Mockup Preview -->
+        <div class="app-preview-card">
+          <div class="app-preview-header">
+            <div class="preview-dots">
+              <span class="preview-dot red"></span>
+              <span class="preview-dot yellow"></span>
+              <span class="preview-dot green"></span>
+            </div>
+            <div class="preview-address">app.taskstack.io/dashboard</div>
+            <div>
+              <span class="badge badge-emerald">Live Preview</span>
+            </div>
+          </div>
+          <div class="preview-content">
+            <table class="mock-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Task Title</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#101</td>
+                  <td><strong>Deploy production microservices on AWS</strong></td>
+                  <td>DevOps</td>
+                  <td><span class="mock-badge-done">Completed</span></td>
+                  <td><button class="btn btn-outline btn-sm" style="padding: 4px 10px; font-size: 12px;">View</button></td>
+                </tr>
+                <tr>
+                  <td>#102</td>
+                  <td><strong>Finalize TaskStack brand typography &amp; UI</strong></td>
+                  <td>Design</td>
+                  <td><span class="mock-badge-done">Completed</span></td>
+                  <td><button class="btn btn-outline btn-sm" style="padding: 4px 10px; font-size: 12px;">View</button></td>
+                </tr>
+                <tr>
+                  <td>#103</td>
+                  <td><strong>Prepare quarterly roadmap and KPI review</strong></td>
+                  <td>Planning</td>
+                  <td><span class="mock-badge-pending">Pending</span></td>
+                  <td><button class="btn btn-outline btn-sm" style="padding: 4px 10px; font-size: 12px;">Edit</button></td>
+                </tr>
+                <tr>
+                  <td>#104</td>
+                  <td><strong>Optimize JWT session refresh cycle</strong></td>
+                  <td>Backend</td>
+                  <td><span class="mock-badge-done">Completed</span></td>
+                  <td><button class="btn btn-outline btn-sm" style="padding: 4px 10px; font-size: 12px;">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features Grid -->
+    <section class="container" style="padding-top: 40px;">
+      <div class="section-head">
+        <span class="section-tag">Why TaskStack</span>
+        <h2 class="section-title">Everything you need to stay in flow</h2>
+        <p class="section-desc">Engineered from first principles to remove friction, eliminate cognitive clutter, and keep your goals on track.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-box">⚡</div>
+          <h3>Instant Task Pipeline</h3>
+          <p>Create, update, and manage tasks with zero lag. Our ultra-lightweight client ensures your thoughts turn into action instantly.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">🎯</div>
+          <h3>Smart Categorization</h3>
+          <p>Tag tasks by Engineering, Work, Study, or Personal sprints. Filter any backlog in one click to stay razor-focused on what matters.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">📊</div>
+          <h3>Productivity Analytics</h3>
+          <p>Track your completion metrics over time. Visual indicators and status badges give you instant visibility into project momentum.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">🛡️</div>
+          <h3>Secure &amp; Resilient</h3>
+          <p>Built with enterprise-grade JWT token authentication, secure REST APIs, and automated token refresh cycles for maximum safety.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Showcase 1 -->
+    <section class="container">
+      <div class="showcase-row">
+        <div class="showcase-text">
+          <span class="section-tag">Clarity at a Glance</span>
+          <h2 class="section-title">Designed for focus, engineered for speed</h2>
+          <p class="section-desc">
+            Traditional task managers are bloated with confusing sub-menus. TaskStack keeps your daily queue front and center so you can focus on executing.
+          </p>
+          <ul class="feature-checklist">
+            <li>
+              <span class="checklist-icon">✓</span>
+              <span><strong>Instant inline editing</strong> — modify task descriptions and categories right from your board.</span>
+            </li>
+            <li>
+              <span class="checklist-icon">✓</span>
+              <span><strong>Persistent status history</strong> — mark items completed and preserve your team's historical audit trail.</span>
+            </li>
+            <li>
+              <span class="checklist-icon">✓</span>
+              <span><strong>Responsive on every screen</strong> — seamless experience from 4K desktop to mobile devices.</span>
+            </li>
           </ul>
-          </div>
-          
-          <div class="feature-image">
-          <img src="/images/features.webp" alt="Key features of the Todo App" >
-          </div>
+        </div>
+        <div class="showcase-visual">
+          <img src="images/checklist.jpg" alt="TaskStack Checklist Interface">
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Showcase 2 -->
+    <section class="container">
+      <div class="showcase-row reverse">
+        <div class="showcase-text">
+          <span class="section-tag">Seamless Architecture</span>
+          <h2 class="section-title">Powered by a robust modern cloud stack</h2>
+          <p class="section-desc">
+            Under the hood, TaskStack utilizes modern web engineering standards to deliver snappy load times, robust data integrity, and bulletproof uptime.
+          </p>
+          <ul class="feature-checklist">
+            <li>
+              <span class="checklist-icon">✓</span>
+              <span><strong>Node.js &amp; Express API</strong> for lightning-fast request routing and validation.</span>
+            </li>
+            <li>
+              <span class="checklist-icon">✓</span>
+              <span><strong>Relational database persistence</strong> ensuring zero lost tasks or corrupted state.</span>
+            </li>
+            <li>
+              <span class="checklist-icon">✓</span>
+              <span><strong>Automated JWT renewal</strong> for continuous, secure sessions without unexpected logouts.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="showcase-visual">
+          <img src="images/features.webp" alt="TaskStack Architecture and Features">
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Ribbon -->
+    <section class="container">
+      <div class="stats-ribbon">
+        <div>
+          <div class="stat-num">10x</div>
+          <div class="stat-label">Faster Task Organization</div>
+        </div>
+        <div>
+          <div class="stat-num">99.9%</div>
+          <div class="stat-label">Service Reliability</div>
+        </div>
+        <div>
+          <div class="stat-num">0 ms</div>
+          <div class="stat-label">UI Lag &amp; Distraction</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Responsive &amp; Mobile-Ready</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="container">
+      <div class="cta-banner">
+        <h2>Start organizing your life with TaskStack today</h2>
+        <p>No credit card required. Experience the modern way to plan, track, and complete every task.</p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="pages/signup.html" class="btn btn-accent btn-lg">Create Free Account</a>
+          <a href="pages/login.html" class="btn btn-outline btn-lg" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.2);">Sign In</a>
         </div>
       </div>
     </section>
   </main>
 
-  <script src="/scripts/index.js"></script>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <img src="images/logo-white.png?v=5" alt="TaskStack" class="footer-logo">
+          <p class="footer-tagline">
+            TaskStack is the high-velocity task management platform built to help modern thinkers and teams achieve peak productivity.
+          </p>
+        </div>
 
-  <!-- Optional: Add a footer later -->
-   <footer class="site-footer">
-  <div class="container">
-    <div class="footer-content">
-      
-      <!-- Footer Links -->
-      <div class="footer-links">
-        <h3>Todo App</h3>
-        <ul>
-          <li><a href="/index.html">Home</a></li>
-          <li><a href="/pages/about.html">About</a></li>
-          <li><a href="/pages/contact.html">Contact</a></li>
-          <li><a href="/pages/login.html">Login</a></li>
-          <li><a href="/pages/signup.html">Sign Up</a></li>
-        </ul>
-      </div>
-      
-      <!-- Quick Info -->
-      <div class="footer-info">
-        <h3>Stay Productive</h3>
-        <p>A simple and powerful To-Do App to help you manage tasks, set priorities, and achieve your goals.</p>
-      </div>
-      
-      <!-- Social Icons (Optional) -->
-      <div class="footer-social">
-        <h3>Follow Us</h3>
-        <div class="social-icons">
-          <a href="#" aria-label="Twitter">𝕏</a>
-          <a href="https://github.com/Akash0086" aria-label="GitHub" target="_blank">GitHub</a>
-          <a href="https://www.linkedin.com/in/jai018" aria-label="LinkedIn" target="_blank">LinkedIn</a>
+        <div class="footer-column">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/about.html">About TaskStack</a></li>
+            <li><a href="pages/contact.html">Contact Us</a></li>
+            <li><a href="pages/dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="pages/login.html">Sign In</a></li>
+            <li><a href="pages/signup.html">Create Account</a></li>
+            <li><a href="pages/profile.html">User Profile</a></li>
+            <li><a href="pages/settings.html">Settings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column footer-newsletter">
+          <h4>Stay Updated</h4>
+          <p>Subscribe to productivity tips, workflow optimizations, and feature updates.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to TaskStack updates!');">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit">Join</button>
+          </form>
         </div>
       </div>
-      
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 TaskStack Inc. All rights reserved. Built for clarity and speed.</div>
+        <div class="footer-legal-links">
+          <a href="javascript:void(0)" onclick="alert('Privacy Policy: TaskStack keeps your personal data strictly private.')">Privacy Policy</a>
+          <a href="javascript:void(0)" onclick="alert('Terms of Service: By using TaskStack, you agree to fair and productive use.')">Terms of Service</a>
+          <a href="pages/contact.html">Support</a>
+        </div>
+      </div>
     </div>
-    
-    <!-- Copyright -->
-    <div class="footer-bottom">
-      <p>&copy; 2025 Todo App. All rights reserved. Made  by Jai Akash</p>
-    </div>
-  </div>
-</footer>
+  </footer>
+
+  <script src="scripts/index.js"></script>
 </body>
 </html>

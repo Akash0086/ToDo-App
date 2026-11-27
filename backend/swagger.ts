@@ -5,11 +5,11 @@ const options: swaggerJsdoc.Options = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'Todo & Auth API',
+      title: 'TaskStack API',
       version: '1.0.0',
       description:
-        'REST API with JWT authentication, refresh tokens (httpOnly cookie), ' +
-        'and todo list management (CRUD with pagination, filtering & sorting)',
+        'TaskStack REST API with JWT authentication, refresh tokens (httpOnly cookie), ' +
+        'and task management (CRUD with pagination, filtering & sorting)',
       contact: {
         name: 'Jai',
         // email: 'your.email@example.com',    // optional
@@ -20,11 +20,10 @@ const options: swaggerJsdoc.Options = {
         url: 'http://localhost:3000',
         description: 'Development / Local',
       },
-      // Uncomment when you deploy
-      // {
-      //   url: 'https://api.yourdomain.com',
-      //   description: 'Production',
-      // },
+      {
+        url: 'https://dmyooievjdspk.cloudfront.net',
+        description: 'AWS Production (CloudFront + EC2)',
+      },
     ],
 
     components: {

@@ -1,15 +1,29 @@
-const getStartedBtn = document.getElementById("getStartedBtn");
-
-getStartedBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-
+// TaskStack Homepage Script
+document.addEventListener("DOMContentLoaded", () => {
   const token = localStorage.getItem("accessToken");
+  const username = localStorage.getItem("username");
+  const getStartedBtn = document.getElementById("getStartedBtn");
+  const navLoginLink = document.getElementById("navLoginLink");
+  const headerCtaBtn = document.getElementById("headerCtaBtn");
 
+  // If user is already logged in, update header actions to point to Dashboard
   if (token) {
-    // user already logged in
-    window.location.href = "../pages/dashboard.html";
-  } else {
-    alert("Please login or register first.");
-    window.location.href = "login.html";
+    if (navLoginLink) {
+      navLoginLink.textContent = username ? `Hi, ${username}` : "Dashboard";
+      navLoginLink.href = "pages/dashboard.html";
+    }
+    if (headerCtaBtn) {
+      headerCtaBtn.textContent = "Open Dashboard";
+      headerCtaBtn.href = "pages/dashboard.html";
+    }
+  }
+
+  if (getStartedBtn) {
+    getStartedBtn.addEventListener("click", (e) => {
+      if (token) {
+        e.preventDefault();
+        window.location.href = "pages/dashboard.html";
+      }
+    });
   }
 });

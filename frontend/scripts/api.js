@@ -69,5 +69,6 @@ function logout() {
   localStorage.removeItem("accessToken");
   localStorage.removeItem("username");
   localStorage.removeItem("email");
-  window.location.href = "/pages/login.html";
+  const isInsidePages = window.location.pathname.includes('/pages/');
+  window.location.href = isInsidePages ? "login.html" : "pages/login.html";
 }

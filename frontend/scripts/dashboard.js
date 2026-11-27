@@ -1,35 +1,96 @@
 import apiFetch from './api.js';
 import { API_BASE_URL } from "../services/config.js";
 
+// Ensure authenticated
+const token = localStorage.getItem("accessToken");
+if (!token) {
+  window.location.href = "../pages/login.html";
+}
+
 let currentPage = 1;
-let limit = 5;
+let limit = 8;
 let currentFilters = {};
+let allLoadedTasks = [];
+
+// Initialize user profile in UI
+document.addEventListener("DOMContentLoaded", () => {
+  const username = localStorage.getItem("username") || "User";
+  const userInitial = username.charAt(0).toUpperCase();
+
+  const userInitialEl = document.getElementById("userInitial");
+  if (userInitialEl) userInitialEl.textContent = userInitial;
+
+  const sidebarAvatar = document.getElementById("sidebarAvatar");
+  if (sidebarAvatar) sidebarAvatar.textContent = userInitial;
+
+  const sidebarUsername = document.getElementById("sidebarUsername");
+  if (sidebarUsername) sidebarUsername.textContent = username;
+
+  loadTask();
+  setupModal();
+});
+
+function updateMetrics(tasks, totalCount) {
+  const totalEl = document.getElementById("statTotalTasks");
+  const completedEl = document.getElementById("statCompletedTasks");
+  const pendingEl = document.getElementById("statPendingTasks");
+  const rateEl = document.getElementById("statRate");
+
+  if (!tasks) return;
+
+  const completed = tasks.filter(t => t.status === "completed").length;
+  const pending = tasks.filter(t => t.status === "pending").length;
+  const displayTotal = totalCount !== undefined ? totalCount : tasks.length;
+
+  if (totalEl) totalEl.textContent = displayTotal;
+  if (completedEl) completedEl.textContent = completed;
+  if (pendingEl) pendingEl.textContent = pending;
+
+  if (rateEl && tasks.length > 0) {
+    const rate = Math.round((completed / tasks.length) * 100);
+    rateEl.textContent = `${rate}%`;
+  }
+}
 
 function renderTasks(tasks) {
   const tbody = document.getElementById("todo-table");
   tbody.innerHTML = "";
 
+  if (!tasks || tasks.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="5" style="text-align: center; padding: 48px; color: #94a3b8;">
+          <div style="font-size: 32px; margin-bottom: 8px;">📋</div>
+          <div style="font-weight: 600; font-size: 15px; color: #0f172a;">No tasks found</div>
+          <p style="font-size: 13px; margin-top: 4px;">Click "+ Add Task" to create your first task.</p>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
   tasks.forEach(task => {
     const row = document.createElement("tr");
-
-    // store id safely (for delete/edit)
     row.dataset.id = task.id;
 
     row.innerHTML = `
-        <td>${task.id}</td>
-        <td>${task.task}</td>
-        <td>${task.category}</td>
+        <td style="font-family: monospace; font-size: 12.5px; color: #64748b;">#${task.id}</td>
+        <td><strong>${task.task}</strong></td>
+        <td>
+          <span class="category-tag">${task.category || 'General'}</span>
+        </td>
         <td>
           <span class="status ${task.status}">
             ${task.status}
           </span>
         </td>
         <td>
-          <button class="edit-btn">Edit</button>
-          <button class="delete-btn">Delete</button>
+          <div class="action-btn-group">
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Delete</button>
+          </div>
         </td>
     `;
-    console.log("Task status:", task.status);
     tbody.appendChild(row);
   });
 }
@@ -40,10 +101,10 @@ function renderPagination(totalPages) {
   const container = document.getElementById("pagination");
   container.innerHTML = "";
 
-  if (totalPages <= 1) return;
+  if (!totalPages || totalPages <= 1) return;
 
   const prevBtn = document.createElement("button");
-  prevBtn.textContent = "prev";
+  prevBtn.innerHTML = "&larr; Prev";
   prevBtn.disabled = currentPage === 1;
   prevBtn.onclick = () => {
     currentPage--;
@@ -56,7 +117,7 @@ function renderPagination(totalPages) {
   container.appendChild(pageInfo);
 
   const nextBtn = document.createElement("button");
-  nextBtn.textContent = "Next";
+  nextBtn.innerHTML = "Next &rarr;";
   nextBtn.disabled = currentPage === totalPages;
   nextBtn.onclick = () => {
     currentPage++;
@@ -67,43 +128,44 @@ function renderPagination(totalPages) {
 
 //-------------------------------------------------------------------
 async function loadTask(filters = {}) {
-  console.log("Loading page:", currentPage);
   try {
     const query = new URLSearchParams(filters).toString();
-    console.log(query);
-
     const data = await apiFetch(
       `${API_BASE_URL}/todo?page=${currentPage}&limit=${limit}${query ? `&${query}` : ""}`
     );
 
-    renderTasks(data.data); // tasks.data gives task array
-    renderPagination(data.pagination.totalPages);
+    const taskList = data.data || [];
+    allLoadedTasks = taskList;
+    renderTasks(taskList);
+
+    const totalPages = data.pagination ? data.pagination.totalPages : 1;
+    const totalCount = data.pagination ? data.pagination.total : taskList.length;
+
+    renderPagination(totalPages);
+    updateMetrics(taskList, totalCount);
 
   } catch (err) {
-    console.error(err.message);
+    console.error("Load task error:", err.message);
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  loadTask();
-});
-
-//----------------------------------------------------------
+//-------------------TABLE ACTIONS (DELETE & EDIT)--------------------------
 
 const tbody = document.getElementById("todo-table");
 
 tbody.addEventListener("click", async (e) => {
   const row = e.target.closest("tr");
-  if (!row) return;
+  if (!row || !row.dataset.id) return;
 
   document.querySelectorAll("#todo-table tr").forEach(tr => {
     tr.classList.remove("active-row");
   });
   row.classList.add("active-row");
 
+  // Delete handler
   if (e.target.classList.contains("delete-btn")) {
-    const row = e.target.closest("tr");
     const taskId = row.dataset.id;
+    if (!confirm("Are you sure you want to delete this task?")) return;
 
     try {
       await apiFetch(`${API_BASE_URL}/todo/${taskId}`, {
@@ -111,41 +173,53 @@ tbody.addEventListener("click", async (e) => {
       });
 
       row.remove();
+      loadTask(currentFilters);
     } catch (err) {
       console.error("Delete failed:", err.message);
+      alert("Failed to delete task: " + err.message);
     }
   }
 
+  // Edit handler
   if (e.target.classList.contains("edit-btn")) {
-    const row = e.target.closest('tr');
     const taskCell = row.children[1];
     const categoryCell = row.children[2];
     const statusCell = row.children[3];
     const btn = e.target;
 
     if (btn.textContent === 'Edit') {
-      taskCell.innerHTML = `<input value="${taskCell.textContent}">`;
-      categoryCell.innerHTML = `<input value="${categoryCell.textContent}">`;
-
+      const currentTaskText = taskCell.querySelector("strong") ? taskCell.querySelector("strong").textContent : taskCell.textContent.trim();
+      const currentCategory = categoryCell.textContent.trim();
       const oldStatus = statusCell.textContent.trim();
+
+      taskCell.innerHTML = `<input type="text" value="${currentTaskText}" style="width: 100%;">`;
+      categoryCell.innerHTML = `<input type="text" value="${currentCategory}" style="width: 100%;">`;
 
       statusCell.innerHTML = `
         <select>
-          <option value="pending">pending</option>
-          <option value="completed">completed</option>
+          <option value="pending" ${oldStatus === "pending" ? "selected" : ""}>pending</option>
+          <option value="completed" ${oldStatus === "completed" ? "selected" : ""}>completed</option>
         </select>
       `;
 
-      statusCell.querySelector("select").value = oldStatus;
       btn.textContent = "Save";
+      btn.style.backgroundColor = "#10b981";
+      btn.style.color = "#ffffff";
 
     } else {
       const taskId = row.dataset.id;
-      const taskValue = taskCell.querySelector("input").value.trim();
-      const categoryValue = categoryCell.querySelector("input").value.trim();
-      const statusValue = statusCell.querySelector("select").value;
+      const taskInput = taskCell.querySelector("input");
+      const categoryInput = categoryCell.querySelector("input");
+      const statusSelect = statusCell.querySelector("select");
 
-      console.log("Sending:", taskValue, categoryValue, statusValue);
+      const taskValue = taskInput ? taskInput.value.trim() : "";
+      const categoryValue = categoryInput ? categoryInput.value.trim() : "General";
+      const statusValue = statusSelect ? statusSelect.value : "pending";
+
+      if (!taskValue) {
+        alert("Task description cannot be empty");
+        return;
+      }
 
       try {
         await apiFetch(`${API_BASE_URL}/todo/${taskId}`, {
@@ -157,98 +231,142 @@ tbody.addEventListener("click", async (e) => {
           }
         });
 
-        // Only update UI if backend succeeds
-        taskCell.textContent = taskValue;
-        categoryCell.textContent = categoryValue;
-
+        taskCell.innerHTML = `<strong>${taskValue}</strong>`;
+        categoryCell.innerHTML = `<span class="category-tag">${categoryValue}</span>`;
         statusCell.innerHTML = `
           <span class="status ${statusValue}">
-          ${statusValue}
+            ${statusValue}
           </span>
         `;
 
         btn.textContent = "Edit";
-        loadTask();
+        btn.style.backgroundColor = "";
+        btn.style.color = "";
+
+        loadTask(currentFilters);
       } catch (err) {
         console.error("Update failed:", err.message);
-        alert("Failed to update task");
+        alert("Failed to update task: " + err.message);
       }
     }
   }
 });
 
-//---------------ADD Task------------------
+//---------------ADD TASK MODAL LOGIC------------------
 
-const addBtn = document.querySelector(".add-btn");
+function setupModal() {
+  const modal = document.getElementById("addTaskModal");
+  const openBtn = document.getElementById("openAddTaskModal");
+  const closeBtn = document.getElementById("closeAddTaskModal");
+  const cancelBtn = document.getElementById("cancelAddTaskBtn");
+  const form = document.getElementById("modalTaskForm");
 
-addBtn.addEventListener("click", async () => {
-  const task = prompt("Enter task:");
-  const category = prompt("Enter category:");
-  const status = "pending";
+  if (!modal || !openBtn) return;
 
-  if (!task || !category) return;
-
-  try {
-    const data = await apiFetch(`${API_BASE_URL}/todo`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: {
-        task,
-        category,
-        status
-      },
-    });
-    console.log("Sending:", { task, category, status });
-    console.log("Added:", data);
-
-    loadTask();
-  } catch (err) {
-    console.error("ADD error:", err.message);
+  function openModal() {
+    modal.classList.add("open");
+    const input = document.getElementById("modalTaskInput");
+    if (input) {
+      input.value = "";
+      input.focus();
+    }
   }
-});
+
+  function closeModal() {
+    modal.classList.remove("open");
+  }
+
+  openBtn.addEventListener("click", openModal);
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (cancelBtn) cancelBtn.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const taskInput = document.getElementById("modalTaskInput");
+      const catSelect = document.getElementById("modalCategorySelect");
+      const statusSelect = document.getElementById("modalStatusSelect");
+
+      const task = taskInput.value.trim();
+      const category = catSelect.value;
+      const status = statusSelect ? statusSelect.value : "pending";
+
+      if (!task) return;
+
+      try {
+        await apiFetch(`${API_BASE_URL}/todo`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: { task, category, status },
+        });
+
+        closeModal();
+        loadTask(currentFilters);
+      } catch (err) {
+        console.error("Add task error:", err.message);
+        alert("Could not create task: " + err.message);
+      }
+    });
+  }
+}
 
 //-------------Filter logic---------------------
 
 const filterBtn = document.getElementById("filterBtn");
+if (filterBtn) {
+  filterBtn.addEventListener("click", () => {
+    const search = document.getElementById("searchInput").value.trim();
+    const category = document.getElementById("categoryFilter").value;
+    const status = document.getElementById("statusFilter").value;
 
-filterBtn.addEventListener("click", () => {
-  console.log("Current page after filter:", currentPage);
+    const filters = {};
+    if (search) filters.search = search;
+    if (category) filters.category = category;
+    if (status) filters.status = status;
 
-  const search = document.getElementById("searchInput").value.trim();
-  const category = document.getElementById("categoryFilter").value;
-  const status = document.getElementById("statusFilter").value;
+    currentPage = 1;
+    currentFilters = filters;
+    loadTask(currentFilters);
+  });
+}
 
-  const filters = {};
-
-  if (search) filters.search = search;
-  if (category) filters.category = category;
-  if (status) filters.status = status;
-
-  currentPage = 1;
-  currentFilters = filters;
-
-  loadTask(currentFilters);
-});
+// Enter key search in input
+const searchInput = document.getElementById("searchInput");
+if (searchInput) {
+  searchInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+      filterBtn.click();
+    }
+  });
+}
 
 //=================Profile dropdown=========================
 const avatar = document.querySelector(".profile-avatar");
 const dropdown = document.querySelector(".profile-dropdown");
 
-avatar.addEventListener("click", (e) => {
-  e.stopPropagation();
-  dropdown.classList.toggle("show");
-});
+if (avatar && dropdown) {
+  avatar.addEventListener("click", (e) => {
+    e.stopPropagation();
+    dropdown.classList.toggle("show");
+  });
 
-document.addEventListener("click", () => {
-  dropdown.classList.remove("show");
-});
+  document.addEventListener("click", () => {
+    dropdown.classList.remove("show");
+  });
+}
 
 //===================Logout==========================
 const logoutBtn = document.getElementById("logoutBtn");
-
-logoutBtn.addEventListener("click", () => {
-  localStorage.removeItem("accessToken");
-  window.location.href = "/pages/login.html";
-});
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", () => {
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("username");
+    localStorage.removeItem("email");
+    window.location.href = "../pages/login.html";
+  });
+}
