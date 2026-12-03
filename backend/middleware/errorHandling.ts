@@ -12,9 +12,8 @@ interface ErrorResponse {
   timestamp?: string;
 }
 
-/*
-  Development error response
-*/
+//Development error response
+
 const sendErrorDev = (err: AppError, req: Request, res: Response) => {
   logger.error("Development Error", {
     message: err.message,
@@ -37,9 +36,8 @@ const sendErrorDev = (err: AppError, req: Request, res: Response) => {
   res.status(err.statusCode || 500).json(response);
 };
 
-/*
-  Production error response
-*/
+//Production error response
+
 const sendErrorProd = (err: AppError, req: Request, res: Response) => {
   if (err.isOperational) {
     // Log operational errors as warning
@@ -77,9 +75,8 @@ const sendErrorProd = (err: AppError, req: Request, res: Response) => {
   });
 };
 
-/*
-  Global Error Handler
-*/
+// Global Error Handler
+
 const globalErrorHandler = (
   err: unknown,
   req: Request,

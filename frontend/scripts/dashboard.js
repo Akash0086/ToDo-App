@@ -95,8 +95,7 @@ function renderTasks(tasks) {
   });
 }
 
-//------------------------PAGINATION-BUTTON-------------------------------
-
+// PAGINATION-BUTTON
 function renderPagination(totalPages) {
   const container = document.getElementById("pagination");
   container.innerHTML = "";
@@ -126,7 +125,7 @@ function renderPagination(totalPages) {
   container.appendChild(nextBtn);
 }
 
-//-------------------------------------------------------------------
+
 async function loadTask(filters = {}) {
   try {
     const query = new URLSearchParams(filters).toString();
@@ -149,8 +148,7 @@ async function loadTask(filters = {}) {
   }
 }
 
-//-------------------TABLE ACTIONS (DELETE & EDIT)--------------------------
-
+// TABLE ACTIONS (DELETE & EDIT)
 const tbody = document.getElementById("todo-table");
 
 tbody.addEventListener("click", async (e) => {
@@ -252,7 +250,7 @@ tbody.addEventListener("click", async (e) => {
   }
 });
 
-//---------------ADD TASK MODAL LOGIC------------------
+// ADD TASK MODAL LOGIC
 
 function setupModal() {
   const modal = document.getElementById("addTaskModal");
@@ -315,7 +313,7 @@ function setupModal() {
   }
 }
 
-//-------------Filter logic---------------------
+// Filter logic
 
 const filterBtn = document.getElementById("filterBtn");
 if (filterBtn) {
@@ -345,7 +343,7 @@ if (searchInput) {
   });
 }
 
-//=================Profile dropdown=========================
+// Profile dropdown
 const avatar = document.querySelector(".profile-avatar");
 const dropdown = document.querySelector(".profile-dropdown");
 
@@ -360,7 +358,7 @@ if (avatar && dropdown) {
   });
 }
 
-//===================Logout==========================
+//Logout
 const logoutBtn = document.getElementById("logoutBtn");
 if (logoutBtn) {
   logoutBtn.addEventListener("click", () => {
